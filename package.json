@@ -1,0 +1,13 @@
+{
+  "name": "brutus-the-kot",
+  "version": "0.1.0",
+  "description": "Brutus — an orange ragdoll cat that lives on your desktop",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
