@@ -88,8 +88,8 @@ async function detectOllama() {
     if (!res.ok) return null;
     const { models } = await res.json();
     if (!models?.length) return null;
-    // Prefer tiny models: gemma2:2b, llama3.2:1b, qwen2.5:0.5b, phi3, etc.
-    const preferred = ['qwen2.5:0.5b', 'gemma2:2b', 'llama3.2:1b', 'phi3:mini', 'tinyllama'];
+    // Prefer gemma2:2b for best conversational quality at small size.
+    const preferred = ['gemma2:2b', 'llama3.2:1b', 'phi3:mini', 'tinyllama', 'qwen2.5:0.5b'];
     for (const name of preferred) {
       if (models.some(m => m.name.startsWith(name))) {
         ollamaModel = models.find(m => m.name.startsWith(name)).name;
